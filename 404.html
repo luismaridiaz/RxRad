@@ -3565,12 +3565,12 @@ function sTrucos(p){
   if(regs.indexOf(trucoReg)<0)trucoReg='Todos';
   var list=TRUCOS.filter(function(t){return trucoReg==='Todos'||t[0]===trucoReg});
   p.innerHTML='<div class="step">HERRAMIENTA</div><div class="ptit">💡 Trucos del técnico</div>'
-   +'<div class="psub">'+list.length+' consejos de posicionamiento, dosis y trato al paciente</div>'
+   +'<div class="psub" style="color:var(--text-sec) !important">'+list.length+' consejos de posicionamiento, dosis y trato al paciente</div>'
    +'<div style="display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch">'
-   +regs.map(function(r){var on=r===trucoReg;return '<button data-r="'+r+'" style="flex:0 0 auto;padding:6px 11px;border-radius:14px;border:1px solid '+(on?'#38bdf8':'#17303f')+';background:'+(on?'rgba(56,189,248,.18)':'transparent')+';color:'+(on?'#7dd3fc':'#8fb3c9')+';font:600 12px Barlow,Arial,sans-serif;white-space:nowrap">'+r+'</button>'}).join('')
+   +regs.map(function(r){var on=r===trucoReg;return '<button data-r="'+r+'" style="flex:0 0 auto;padding:6px 11px;border-radius:14px;border:1px solid '+(on?'var(--accent)':'var(--border)')+';background:'+(on?'var(--card-bg)':'transparent')+';color:'+(on?'var(--accent)':'var(--text-sec)')+';font-weight:'+(on?'700':'600')+';font:600 12px Barlow,Arial,sans-serif;white-space:nowrap">'+r+'</button>'}).join('')
    +'</div>'
-   +list.map(function(t){return '<div class="opt-card" style="margin-bottom:8px"><div style="padding:10px 14px"><div style="font:10px \'IBM Plex Mono\',monospace;letter-spacing:.08em;color:#4d7b94;margin-bottom:4px">'+t[0].toUpperCase()+'</div><div style="font-size:14px;line-height:1.45;color:#dbe9f2">'+t[1]+'</div><div style="font-size:10.5px;color:#5f8399;margin-top:6px">Fuente: '+t[2]+'</div></div></div>'}).join('')
-   +'<div class="ftr">☢ RxRad v2 · TRUCOS · Orientativo; sigue el protocolo de tu centro</div>';
+   +list.map(function(t){return '<div class="opt-card" style="margin-bottom:8px"><div style="padding:10px 14px"><div style="font:10px \'IBM Plex Mono\',monospace;letter-spacing:.08em;color:var(--accent);margin-bottom:4px;font-weight:600">'+t[0].toUpperCase()+'</div><div style="font-size:14px;line-height:1.5;color:var(--text-pri)">'+t[1]+'</div><div style="font-size:11px;color:var(--text-sec);margin-top:6px">Fuente: '+t[2]+'</div></div></div>'}).join('')
+   +'<div class="ftr" style="color:var(--text-sec) !important">☢ RxRad v2 · TRUCOS · Orientativo; sigue el protocolo de tu centro</div>';
   p.querySelectorAll('button[data-r]').forEach(function(b){b.onclick=function(){trucoReg=b.getAttribute('data-r');render();}});
 }
 
