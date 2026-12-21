@@ -596,6 +596,16 @@ abbr.sg{text-decoration:underline dotted rgba(125,211,252,.7);text-underline-off
 .zbtn .zc{color:var(--text-sec) !important;background:var(--bg3) !important;border:1px solid var(--border) !important;font-size:10px !important;font-weight:600}
 .land-tool-badge{color:var(--text-sec) !important;font-size:9px !important}
 .ftr{color:var(--text-dim) !important}
+
+.tr-card{margin-bottom:10px !important;padding:12px 15px}
+.tr-reg{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--accent);margin-bottom:4px}
+.tr-tit{font:700 15px/1.3 Barlow,Arial,sans-serif;color:var(--text-pri);margin-bottom:5px}
+.tr-txt{font-size:14px;line-height:1.55;font-style:italic;color:#F1F7FF}
+.tr-src{font-size:12px;color:var(--text-sec);margin-top:7px}
+html.light .tr-txt{color:#0A1B2E}
+html.light .tr-tit{color:#05121F}
+.tr-list{padding:8px 10px}.tr-lh{font:700 13px Barlow,Arial,sans-serif;color:var(--text-pri);margin:2px 4px 6px}.tr-li{display:flex;align-items:center;gap:10px;padding:6px 4px;font-size:14px;line-height:1.3;color:var(--text-pri);border-top:1px solid var(--border)}.tr-ic{font-size:22px;width:30px;text-align:center;flex:0 0 30px}
+.tr-fig{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:6px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -3517,52 +3527,332 @@ function sTecnica(p){
 /* ===== Trucos del técnico ===== */
 var trucoReg='Todos';
 var TRUCO_ZONA={hombro:'Hombro',codo:'Codo','muñeca':'Muñeca y mano',mano:'Muñeca y mano',cadera:'Cadera y pelvis',pelvis_ace:'Cadera y pelvis',rodilla:'Rodilla',tobillo:'Tobillo y pie',columna:'Columna',torax:'Tórax y costillas',facial:'Cráneo y cara',pediatrico:'Pediatría'};
-var TRUCOS=[
- ['General','Siempre 2 proyecciones a 90°, y en huesos largos incluye las dos articulaciones para no perder una segunda fractura o luxación.','BIR · Osmosis'],
- ['General','Colimar al máximo y comprimir cuando sea posible: menos dispersión, más contraste y menos dosis.','Healthcare in Europe'],
- ['General','Lo que quieras medir con precisión, pégalo al detector: cuanto más lejos, más se magnifica.','StatPearls (NCBI)'],
- ['General','Trauma: si el paciente no puede colocarse, mueve el tubo o el detector en vez de forzar la extremidad.','Newton-Hughes, Univ. Salford'],
- ['General','Antes de exponer, retira botones, cremalleras, joyas, electrodos y apósitos húmedos de la zona: son la causa más tonta de repeticiones.','Práctica habitual'],
- ['General','Marcador D/I real dentro del campo y fuera de la zona de interés. Pregunta siempre por posible embarazo en mujeres en edad fértil.','Práctica habitual'],
- ['General','Con cadera, fémur o rodilla en planificación protésica, incluye una bola de calibración en la imagen.','Dartmouth DX 2025'],
- ['Tórax y costillas','Tórax PA de pie a 180 cm: menos magnificación del corazón y menos penumbra. El AP portátil siempre agranda la silueta cardiaca.','BIR · StatPearls'],
- ['Tórax y costillas','Calidad: clavículas simétricas (sin rotación) y 9-10 arcos posteriores visibles (buena inspiración).','Criterios de calidad habituales'],
- ['Tórax y costillas','Decúbito lateral: lado de abajo para sospecha de derrame; lado de arriba para neumotórax.','Dartmouth DX 2025'],
- ['Tórax y costillas','Sonda nasogástrica: borde superior del detector a la altura de la axila para ver la punta.','Dartmouth DX 2025'],
- ['Tórax y costillas','Esternón: respiración superficial (borra la trama pulmonar) y distancia corta, unos 70 cm.','Dartmouth DX 2025'],
- ['Tórax y costillas','Costillas: marca con una bola (BB) el punto doloroso. Dolor anterior: PA y oblicuas anteriores. Dolor posterior: AP y oblicuas posteriores. Incluye siempre el tórax.','Dartmouth DX 2025'],
- ['Columna','Qué es el nadador (Twining): una lateral de la unión cervicotorácica (C7-T3) para cuando los hombros tapan C7-T1 en la lateral normal. Paciente de lado, de pie o tumbado: el brazo pegado al detector va elevado sobre la cabeza y el otro hombro lo más bajo posible. RC a C7-T1 a unos 180 cm, con 5-7° caudales si hace falta, en espiración. En trauma no muevas el cuello; si aun así no se ve, el siguiente paso es TC.','Dartmouth DX 2025 · Clark · BIR'],
- ['Columna','Cervical lateral: baja los hombros y pide espiración. Si no se ve C7-T1, haz la proyección del nadador (con unos 5-7° caudales si hace falta). A 180 cm se reduce la magnificación.','Dartmouth DX 2025 · apuntes docentes'],
- ['Columna','Boca abierta que falla: prueba el método de Fuchs o la maniobra de mandíbula oscilante. Línea oclusal perpendicular al detector.','Dartmouth DX 2025'],
- ['Columna','Trauma cervical: lateral con rayo horizontal y paciente supino, sin mover el cuello.','Clark · BIR'],
- ['Columna','Dorsal: añade nadador si te piden C7-T3 o la zona de interés está alta.','Dartmouth DX 2025'],
- ['Hombro','Si no puede abducir (cabestrillo o dolor): Y escapular, transtorácico, o Velpeau en lugar de la axilar.','Dartmouth DX 2025'],
- ['Hombro','Axilar clásica: supino, brazo abducido 90° y rayo horizontal por la axila, detector sobre el hombro.','Siemens Academy'],
- ['Hombro','AP verdadera (Grashey): el rayo va perpendicular a la glenoides. El protocolo consultado pide una bola marcador en esta proyección.','Dartmouth DX 2025'],
- ['Codo','Si no logras la oblicua externa por falta de movilidad, haz la proyección de cabeza radial.','Dartmouth DX 2025'],
- ['Codo','Trauma que no extiende: AP con el antebrazo apoyado y AP con el húmero apoyado, y lateral en flexión parcial.','Manual BRT Nunavut'],
- ['Muñeca y mano','Escafoides: PA con desviación cubital. En el lateral, colima incluyendo la muñeca entera (caída sobre mano extendida).','Radiopaedia'],
- ['Muñeca y mano','Escayola en antebrazo: la AP se puede hacer como PA para no mover el brazo.','Dartmouth DX 2025'],
- ['Muñeca y mano','Sospecha de artritis: añade la proyección de "atrapar la pelota" (ball catcher).','Dartmouth DX 2025'],
- ['Cadera y pelvis','Axial de cadera con rayo horizontal: flexiona y abduce la pierna sana fuera del haz, y dirige el rayo horizontal, perpendicular al detector, al cuello femoral.','Siemens Academy'],
- ['Cadera y pelvis','Sospecha de fractura: no rotes el pie. Si la AP deja duda, haz la axial de cadera con rayo horizontal.','Práctica habitual'],
- ['Cadera y pelvis','Fémur: incluye cadera o rodilla según la zona del dolor. En reanimación (postoperatorio inmediato) se hace el Clements-Nakayama.','Dartmouth DX 2025'],
- ['Rodilla','Axial de rótula: ajusta el ángulo del rayo a la flexión de la rodilla (a más flexión, más cerca de la horizontal).','Siemens Academy'],
- ['Rodilla','Bilateral: AP en carga de ambas rodillas si te lo piden. Añade bola de calibración.','Dartmouth DX 2025'],
- ['Tobillo y pie','Tobillo en carga si lo tolera. Si no puede girarse para el lateral, hazlo con rayo horizontal, con el detector contra el borde del pie.','Dartmouth DX 2025'],
- ['Cráneo y cara','Hazlas con el paciente erguido siempre que se pueda. Si no se puede el lateral erguido, rayo horizontal.','Dartmouth DX 2025'],
- ['Cráneo y cara','Nasales: lateral con detector pequeño y colimación muy ajustada para ganar detalle.','Práctica habitual'],
- ['Pediatría','Prepara antes: papeleo, almohadillas, marcadores, plomo y juguetes, y la sala caliente.','NHS Scotland (SCIN)'],
- ['Pediatría','Edad ósea: PA de mano y muñeca no dominantes, la contraria a la que escribe (normalmente la izquierda).','SERAM · Dartmouth DX 2025'],
- ['Pediatría','Tiempo de exposición muy corto para congelar el movimiento, y aprovecha la inspiración del llanto en el tórax.','Práctica habitual'],
- ['Pediatría','Mejor inmovilizadores (velcro, sacos) que sujeción manual. Si sujeta un familiar, con delantal y fuera del haz.','Práctica habitual'],
- ['Portátil y camilla','Portátil: el detector va bajo el paciente y lo más paralelo posible al tubo; cuidado con cables y tubos que salgan del campo.','Práctica habitual'],
- ['Portátil y camilla','Camilla: si pasar al paciente a la mesa aumenta el dolor o el riesgo, hazlo sobre la camilla. La camilla y el colchón atenúan el haz y pueden dejar artefactos.','Tugwell et al. 2017'],
- ['Dosis y calidad','Protectores sobre el paciente (gonadales, mama, tiroides): no los uses de rutina. Resérvalos para acompañantes y casos concretos, valorando antes su utilidad. Pueden tapar la zona de estudio, y si el control automático de exposición los detecta, subir la dosis.','Consenso europeo sobre blindajes (vía SEFM e INGESA)'],
- ['Dosis y calidad','Revisa el índice de exposición (EI/DI) tras cada imagen: una desviación grande indica sobre o subexposición. Compáralo con la Regla 15% / NRD de la app.','Práctica habitual'],
- ['Dosis y calidad','Rejilla en partes de más de 10 cm de espesor y kVp alto. En extremidades finas, sin rejilla.','Práctica habitual'],
- ['Dosis y calidad','Antes de repetir una imagen, decide qué vas a cambiar. Repetir igual no sirve.','Práctica habitual']
-];
+var TRUCOS=[["General","Dos proyecciones a 90°","Haz siempre dos proyecciones perpendiculares. En huesos largos incluye las dos articulaciones, para no perder una segunda fractura o una luxación.","BIR · Osmosis"],["General","Pega al detector lo que quieras medir","Cuanto más lejos del detector está una estructura, más se agranda. Si hay que medir algo, colócalo lo más cerca posible.","StatPearls (NCBI)"],["General","Colima y comprime","Cierra el campo a la zona de interés y comprime si se puede. Hay menos dispersión, mejor contraste y menos dosis.","Healthcare in Europe"],["General","Si no puede colocarse, mueve el tubo","En trauma no fuerces la extremidad. Mueve el tubo o el detector hasta conseguir la proyección.","Newton-Hughes, Univ. Salford"],["General","Quita lo que da artefactos","Antes de exponer retira botones, cremalleras, joyas, electrodos y apósitos húmedos de la zona. Son la causa más tonta de repeticiones.","Práctica habitual"],["General","Marcador y embarazo","Pon el marcador D/I real dentro del campo y fuera de la zona de interés. En mujeres en edad fértil pregunta siempre por un posible embarazo.","Práctica habitual"],["General","Antes de repetir, decide qué cambias","Repetir la imagen sin cambiar nada no la arregla. Identifica el fallo (rotación, centrado, factores) y corrígelo.","Práctica habitual"],["General","Explica y ensaya la respiración","Dile al paciente qué vas a hacer y ensaya con él la apnea antes de exponer. Una explicación clara evita muchas repeticiones.","Práctica habitual"],["General","Paciente con dolor","Apoya la extremidad con esponjas o sacos de arena en lugar de pedirle que la mantenga. Si hay analgesia pautada, que la tome antes.","Práctica habitual"],["General","Piel frágil y huesos frágiles","En personas mayores no arrastres ni tires de la piel ni de las extremidades: se lesionan con facilidad. Mueve al paciente con la sábana.","Práctica habitual"],["General","Prótesis y planificación","Si el estudio es para planificar una prótesis (cadera, rodilla), incluye una bola de calibración en la imagen.","Dartmouth DX 2025"],["Tórax y costillas","PA de pie a 180 cm","A 180 cm el corazón se agranda menos y el borde es más nítido. El AP portátil siempre agranda la silueta cardiaca, tenlo en cuenta al informar.","BIR · StatPearls"],["Tórax y costillas","Hombros adelante, inspiración profunda","Pide que apoye el pecho, lleve los hombros y codos hacia delante y haga una inspiración profunda con apnea. Así las escápulas salen del campo pulmonar.","Manuales de posicionamiento (Bontrager)"],["Tórax y costillas","Criterios de calidad","Las clavículas deben verse simétricas (sin rotación) y debes contar 9-10 arcos costales posteriores (buena inspiración).","Criterios de calidad habituales"],["Tórax y costillas","Lateral con los brazos arriba","En la lateral eleva los brazos y crúzalos sobre la cabeza. Así no se superponen a los pulmones.","Manuales de posicionamiento (Bontrager)"],["Tórax y costillas","Decúbito lateral: derrame o neumotórax","Derrame pleural: tumba al paciente sobre el lado afecto (el líquido se desplaza abajo). Neumotórax: sobre el lado sano, con el lado afecto arriba (el aire sube).","Dartmouth DX 2025"],["Tórax y costillas","Sonda nasogástrica","Incluye desde los ápices hasta el abdomen superior, para ver toda la sonda y su punta en el estómago.","Práctica habitual"],["Tórax y costillas","Esternón","Haz la oblicua con respiración superficial: así se difumina la trama pulmonar y el esternón se ve mejor.","Dartmouth DX 2025"],["Tórax y costillas","Costillas: marca el punto doloroso","Pon una bola (BB) donde le duela. Dolor anterior: PA y oblicuas anteriores. Dolor posterior: AP y oblicuas posteriores. Incluye siempre una imagen del tórax.","Dartmouth DX 2025"],["Tórax y costillas","Abdomen: en espiración","Expone en espiración para que el diafragma suba y las vísceras queden más separadas. Incluye hasta la sínfisis del pubis.","Manuales de posicionamiento (Bontrager)"],["Columna","Lateral cervical","Pide que baje los hombros y expone en espiración. A 180 cm hay menos magnificación. Si no se ve C7-T1, haz el nadador.","Dartmouth DX 2025 · apuntes docentes"],["Columna","Qué es el nadador (Twining)","Es una lateral de la unión cervicotorácica (C7-T3), para cuando los hombros tapan C7-T1. Paciente de lado: el brazo pegado al detector sube sobre la cabeza y el otro hombro baja lo máximo posible. Rayo a C7-T1, a unos 180 cm, con 5-7° caudales si hace falta, en espiración. En trauma no muevas el cuello. Si aun así no se ve, el siguiente paso es el TC.","Dartmouth DX 2025 · Clark · BIR"],["Columna","Trauma cervical","Haz la lateral con rayo horizontal y el paciente en decúbito supino, sin mover el cuello.","Clark · BIR"],["Columna","Boca abierta (odontoides)","Si no se ve, prueba la maniobra de Fuchs o la mandíbula oscilante. La línea oclusal debe quedar perpendicular al detector.","Dartmouth DX 2025"],["Columna","Lumbar AP: rodillas flexionadas","Flexiona rodillas y caderas del paciente en decúbito supino. Se aplana la lordosis y se ven mejor los espacios intervertebrales.","Manuales de posicionamiento (Bontrager)"],["Columna","Lumbar lateral: alinea la columna","Pon una cuña o almohadilla bajo la cintura para que la columna quede paralela a la mesa. Rodillas flexionadas y rayo centrado en L3.","Manuales de posicionamiento (Bontrager)"],["Columna","Dorsal alta","Si el interés está en C7-T3 o en la dorsal alta, añade la proyección del nadador.","Dartmouth DX 2025"],["Hombro","Si no puede abducir el brazo","Con cabestrillo o dolor, usa la Y escapular, la transtorácica o la Velpeau en lugar de la axilar.","Dartmouth DX 2025"],["Hombro","Axilar clásica","Paciente supino con el brazo abducido a 90°. El rayo va horizontal por la axila y el detector se coloca sobre el hombro.","Siemens Academy"],["Hombro","AP verdadera (Grashey)","Gira al paciente unos 35-45° hacia el lado afecto, de modo que el rayo quede perpendicular a la glenoides. La cabeza humeral se ve sin superponerse a ella.","Dartmouth DX 2025"],["Hombro","Clavícula","Pide AP o PA y añade una angulación de 15-30° cefálica. Así la clavícula se proyecta sobre el pulmón y no sobre la escápula.","Manuales de posicionamiento (Bontrager)"],["Codo","Cabeza radial","Si no logras la oblicua externa por falta de movilidad, haz la proyección de cabeza radial.","Dartmouth DX 2025"],["Codo","Trauma que no extiende","No fuerces la extensión. Haz una AP con el antebrazo apoyado y otra con el húmero apoyado, y la lateral en la flexión que tenga.","Manual BRT Nunavut"],["Muñeca y mano","Escafoides","Haz la PA con desviación cubital, que despliega el escafoides. En el lateral, incluye toda la muñeca (caída sobre mano extendida).","Radiopaedia"],["Muñeca y mano","Lateral de muñeca","Radio y cúbito deben quedar superpuestos, con el pisiforme sobre el escafoides. Si no, hay rotación.","Manuales de posicionamiento (Bontrager)"],["Muñeca y mano","Dedos separados","En PA y oblicua de mano abre los dedos para que no se superpongan. En el lateral de dedos, separa el dedo explorado de los demás.","Manuales de posicionamiento (Bontrager)"],["Muñeca y mano","Con escayola","La escayola atenúa el haz. Sube unos 5-10 kVp si es de yeso (menos si es de fibra de vidrio). No quites la inmovilización sin orden médica.","Práctica habitual"],["Muñeca y mano","Sospecha de artritis","Añade la proyección de \"atrapar la pelota\" (Norgaard) para ver erosiones precoces.","Dartmouth DX 2025"],["Cadera y pelvis","Axial de cadera con rayo horizontal","Flexiona y abduce la pierna sana para sacarla del haz. El rayo va horizontal, perpendicular al detector y al cuello femoral.","Siemens Academy"],["Cadera y pelvis","Sospecha de fractura de cadera","No rotes el pie. Si la AP deja dudas, haz la axial con rayo horizontal.","Práctica habitual"],["Cadera y pelvis","Pelvis AP: pies hacia dentro","Si no hay fractura, rota los pies 15° hacia dentro. El cuello femoral queda paralelo al detector y no se acorta.","Manuales de posicionamiento (Bontrager)"],["Cadera y pelvis","Fémur","Incluye la articulación más cercana a la lesión y, mejor, las dos. Si es una fractura de diáfisis, pide una proyección de la cadera.","Práctica habitual · Dartmouth DX 2025"],["Rodilla","Lateral con flexión de 20-30°","Flexiona la rodilla 20-30°: la rótula no se bloquea y se ve derrame articular. Los cóndilos femorales deben superponerse.","Manuales de posicionamiento (Bontrager)"],["Rodilla","Axial de rótula","Ajusta el ángulo del rayo a la flexión de la rodilla y mantenlo paralelo a la rótula y la tróclea.","Siemens Academy"],["Rodilla","AP en carga","Si te piden estudio de artrosis, hazla en carga y bilateral. Añade bola de calibración si es para prótesis.","Dartmouth DX 2025"],["Tobillo y pie","Mortaja del tobillo","Rota el pie 15-20° hacia dentro. Los dos maléolos quedan a la misma distancia del detector y la mortaja se ve abierta.","Manuales de posicionamiento (Bontrager)"],["Tobillo y pie","Pie AP y oblicua","En la AP angula unos 10° hacia el talón. En la oblicua, rota el pie 30-45° hacia dentro.","Manuales de posicionamiento (Bontrager)"],["Tobillo y pie","Tobillo en carga","Si lo tolera, hazlo en carga. Si no puede girarse para el lateral, hazlo con rayo horizontal y el detector contra el borde del pie.","Dartmouth DX 2025"],["Cráneo y cara","Siempre que se pueda, de pie","Haz las proyecciones con el paciente erguido. Si no puede, usa rayo horizontal para el lateral.","Dartmouth DX 2025"],["Cráneo y cara","Nasales","Lateral con detector pequeño y colimación muy ajustada: se gana detalle en un hueso muy fino.","Práctica habitual"],["Pediatría","Prepara antes","Ten listos el papeleo, almohadillas, marcadores, plomo y juguetes. Mantén la sala caliente.","NHS Scotland (SCIN)"],["Pediatría","Edad ósea","Haz una PA de mano y muñeca no dominantes, es decir, la contraria a la que escribe (normalmente la izquierda).","SERAM · Dartmouth DX 2025"],["Pediatría","Exposición muy corta","Usa el tiempo más corto posible para congelar el movimiento. En el tórax, aprovecha la inspiración del llanto.","Práctica habitual"],["Pediatría","Inmovilizadores mejor que manos","Usa velcro y sacos de arena en lugar de sujeción manual. Si sujeta un familiar, que lleve delantal plomado y quede fuera del haz.","Práctica habitual"],["Portátil y camilla","Portátil","Pon el detector bajo el paciente y perpendicular al rayo. Vigila que cables y tubos no queden en el campo.","Práctica habitual"],["Portátil y camilla","Camilla","Si pasar al paciente a la mesa le duele o es arriesgado, hazlo sobre la camilla. La camilla y el colchón atenúan el haz y pueden dejar artefactos.","Tugwell et al. 2017"],["Dosis y calidad","Protectores sobre el paciente","No los uses de rutina (gonadales, mama, tiroides). Resérvalos para acompañantes y casos concretos, valorando antes su utilidad. Pueden tapar la zona de estudio, y si el control automático de exposición los detecta, sube la dosis.","Consenso europeo (SEFM, INGESA)"],["Dosis y calidad","Índice de exposición","Mira el índice de exposición (EI/DI) tras cada imagen. Una desviación grande indica sobre o subexposición. Compáralo con la Regla 15% y los NRD de la app.","Práctica habitual"],["Dosis y calidad","Cuándo usar rejilla","Úsala en partes de más de 10 cm de espesor y con kVp alto. En extremidades finas, sin rejilla.","Práctica habitual"],["Dosis y calidad","Regla del 15%","Subir un 15% el kVp equivale a duplicar los mAs. Si bajas los mAs a la mitad, bajas la dosis. Úsalo en la calculadora de la app.","Práctica habitual"]];
+
+var TRFIG={
+'Dos proyecciones a 90°':['two90'],
+'Pega al detector lo que quieras medir':['near'],
+'Clavícula':['clav'],
+'Qué es el nadador (Twining)':['swim'],
+'Pie AP y oblicua':['foot2'],
+'Trauma cervical':['horiz','Cuello'],
+'Axial de cadera con rayo horizontal':['horiz','Cadera'],
+'Axilar clásica':['horiz','Hombro (axila)'],
+'Tobillo en carga':['horiz','Tobillo'],
+'Mortaja del tobillo':['rot','foot',18,'Pie girado 15–20° hacia dentro','Los dos maléolos quedan a la misma distancia del detector'],
+'Pelvis AP: pies hacia dentro':['rot','feet',15,'Pies girados 15° hacia dentro','El cuello femoral queda paralelo al detector'],
+'AP verdadera (Grashey)':['rot','torso',40,'Paciente girado 35–45° al lado afecto','El rayo queda perpendicular a la glenoides'],
+'Escafoides':['rot','hand',20,'Muñeca en desviación cubital','El escafoides se despliega y se ve entero'],
+'Lateral con flexión de 20-30°':['knee'],
+'Decúbito lateral: derrame o neumotórax':['decub'],
+'Lumbar AP: rodillas flexionadas':['lumb'],
+'Hombros adelante, inspiración profunda':['chest'],
+'Lateral de muñeca':['wrist'],
+'Lumbar lateral: alinea la columna':['lumbl'],
+'Si no puede abducir el brazo':['yesc'],
+'Axial de rótula':['pat'],
+'Lateral cervical':['cerv'],
+'Dedos separados':['fing'],
+'Cuándo usar rejilla':['grid'],
+'Regla del 15%':['r15'],
+'Lateral con los brazos arriba':['arms'],
+'Inmovilizadores mejor que manos':['imm'],
+'Fémur':['fem'],
+'Con escayola':['cast'],
+'Costillas: marca el punto doloroso':['rib'],
+'Boca abierta (odontoides)':['mouth'],
+'Sonda nasogástrica':['ng'],
+'Colima y comprime':['coll'],
+'PA de pie a 180 cm':['sid'],
+'Criterios de calidad':['qchest'],
+'Cabeza radial':['radh'],
+'Trauma que no extiende':['elb3'],
+'Edad ósea':['hands'],
+'Abdomen: en espiración':['abd'],
+'Portátil':['port'],
+'Camilla':['stretch'],
+'Quita lo que da artefactos':['list','Antes de exponer, retira:',[['btn','Botones y cremalleras'],['ring','Joyas y cadenas'],['plug','Electrodos y cables'],['band','Apósitos húmedos']]],
+'Marcador y embarazo':['list','Antes de exponer, comprueba:',[['mark','Marcador D/I real, dentro del campo'],['target','Fuera de la zona de interés'],['preg','Pregunta por embarazo (mujer en edad fértil)']]],
+'Antes de repetir, decide qué cambias':['list','Antes de repetir:',[['n1','¿Qué falló? Rotación, centrado, factores…'],['n2','Decide qué vas a cambiar'],['n3','Repite con ese cambio, no igual']]],
+'Prepara antes':['list','Ten listo antes de que entre el niño:',[['doc','Papeleo'],['bed','Almohadillas y sacos'],['tag','Marcadores'],['shield','Plomo para el familiar'],['teddy','Juguetes'],['thermo','Sala caliente']]],
+'Explica y ensaya la respiración':['list','Antes de la exposición:',[['speech','Explica qué vas a hacer'],['lungs','Ensaya la apnea con él'],['watch','Expone en el momento acordado']]],
+'Prótesis y planificación':['list','Si es para planificar una prótesis:',[['ball','Bola de calibración en la imagen'],['leg','Cadera o rodilla'],['ruler','Permite medir con precisión']]],
+'Dorsal alta':['list','Si el interés está en C7–T3:',[['up','Zona alta de la columna dorsal'],['swim','Añade la proyección del nadador'],['eye','Así se ve la unión cervicotorácica']]],
+'Esternón':['list','Oblicua del esternón:',[['wind','Respiración superficial'],['diag','Paciente en oblicua'],['spark','Se difumina la trama pulmonar']]]
+};
+
+var TRICON={
+btn:'<circle cx="12" cy="12" r="8"/><circle cx="10" cy="10.5" r="1" fill="currentColor"/><circle cx="14" cy="10.5" r="1" fill="currentColor"/><circle cx="10" cy="13.5" r="1" fill="currentColor"/><circle cx="14" cy="13.5" r="1" fill="currentColor"/>',
+ring:'<circle cx="12" cy="15" r="6"/><path d="M9 6l3-3 3 3-3 3z"/>',
+plug:'<path d="M8 3v5M16 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/>',
+band:'<g transform="rotate(-45 12 12)"><rect x="2" y="8.5" width="20" height="7" rx="3.5"/><rect x="8.5" y="8.5" width="7" height="7"/><circle cx="11" cy="11" r=".8" fill="currentColor"/><circle cx="13" cy="13" r=".8" fill="currentColor"/></g>',
+mark:'<rect x="3" y="5" width="18" height="14" rx="3"/><text x="12" y="15.5" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" stroke="none" font-family="Arial,sans-serif">D/I</text>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
+preg:'<circle cx="11" cy="4.5" r="2.2"/><path d="M11 8c-3 1-3.5 5-1.5 7L9 21M11 8c2.5 0 3.5 2 3 4M12 9.5Q18 12 14 18l1 3"/>',
+n1:'<circle cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" stroke="none" font-family="Arial,sans-serif">1</text>',
+n2:'<circle cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" stroke="none" font-family="Arial,sans-serif">2</text>',
+n3:'<circle cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" stroke="none" font-family="Arial,sans-serif">3</text>',
+doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+bed:'<rect x="3" y="10" width="18" height="7" rx="2"/><path d="M3 17v3M21 17v3"/><rect x="5" y="7" width="6" height="3" rx="1"/>',
+tag:'<path d="M7 3h10v18l-5-4-5 4z"/>',
+shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',
+teddy:'<circle cx="12" cy="11" r="6"/><circle cx="7.5" cy="5.5" r="2"/><circle cx="16.5" cy="5.5" r="2"/><circle cx="12" cy="12.5" r="2"/><circle cx="10" cy="9.5" r=".7" fill="currentColor"/><circle cx="14" cy="9.5" r=".7" fill="currentColor"/>',
+thermo:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><circle cx="12" cy="17.5" r="1.8" fill="currentColor"/>',
+speech:'<path d="M4 5h16v11h-9l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+lungs:'<path d="M12 4v9M10 7C6 8 4 13 4 18c0 2 3 2 5 0 1-1 1-4 1-6M14 7c4 1 6 6 6 11 0 2-3 2-5 0-1-1-1-4-1-6"/>',
+watch:'<circle cx="12" cy="14" r="7"/><path d="M12 14v-4M10 3h4M12 3v4"/>',
+ball:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+leg:'<path d="M9 3h6l-1 9 1 9h-5l-1-9z"/>',
+ruler:'<g transform="rotate(-35 12 12)"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></g>',
+up:'<path d="M12 20V6M6 12l6-6 6 6M5 3h14"/>',
+swim:'<circle cx="17" cy="6" r="2"/><path d="M6 12l6-3 4 2M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>',
+diag:'<path d="M7 17L17 7M8 7h9v9"/>',
+spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'
+};
+function trIcon(k){return '<svg class="tr-svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">'+(TRICON[k]||'')+'</svg>';}
+var TF={INK:'var(--text-pri)',SUB:'var(--text-sec)',ACC:'var(--accent)',OK:'#2e9e62',BAD:'#d64545'};
+function tfT(x,y,s,o){o=o||{};return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'start')+'" font-size="'+(o.sz||12)+'" font-weight="'+(o.w||500)+'" fill="'+(o.c||TF.SUB)+'" font-family="Barlow,Arial,sans-serif">'+s+'</text>';}
+function tfBadge(ok,x,y){return '<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+(ok?TF.OK:TF.BAD)+'"/><path d="'+(ok?'M'+(x-3.5)+' '+y+' L'+(x-1)+' '+(y+3)+' L'+(x+3.5)+' '+(y-3):'M'+(x-3)+' '+(y-3)+' L'+(x+3)+' '+(y+3)+' M'+(x+3)+' '+(y-3)+' L'+(x-3)+' '+(y+3))+'" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';}
+function tfTtl(x,s,ok){var r='';if(ok!==undefined&&ok!==null)r+=tfBadge(ok,x+8,12);return r+tfT(x+(ok===undefined||ok===null?0:20),17,s,{sz:12.5,w:700,c:TF.INK});}
+function tfTube(x,y,tx,ty){var a=Math.atan2(-(tx-x),ty-y)*180/Math.PI;return '<g transform="translate('+x+' '+y+') rotate('+a+')"><rect x="-13" y="-19" width="26" height="14" rx="3" fill="'+TF.SUB+'"/><path d="M-8 -5 L8 -5 L5 3 L-5 3 Z" fill="'+TF.SUB+'" opacity=".65"/></g>';}
+function tfBeam(x,y,tx,ty,w1,arrow){var dx=tx-x,dy=ty-y,l=Math.sqrt(dx*dx+dy*dy),nx=-dy/l,ny=dx/l,w0=3;
+  var s='<polygon points="'+(x+nx*w0)+','+(y+ny*w0)+' '+(tx+nx*w1)+','+(ty+ny*w1)+' '+(tx-nx*w1)+','+(ty-ny*w1)+' '+(x-nx*w0)+','+(y-ny*w0)+'" fill="'+TF.ACC+'" fill-opacity=".16"/>'
+   +'<line x1="'+x+'" y1="'+y+'" x2="'+tx+'" y2="'+ty+'" stroke="'+TF.ACC+'" stroke-width="2" stroke-dasharray="6 4"/>';
+  if(arrow!==false){var ux=dx/l,uy=dy/l,bx=tx-ux*14,by=ty-uy*14;s+='<polygon points="'+tx+','+ty+' '+(bx-uy*6)+','+(by+ux*6)+' '+(bx+uy*6)+','+(by-ux*6)+'" fill="'+TF.ACC+'"/>';}
+  return s;}
+function tfDet(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+TF.SUB+'" fill-opacity=".55" stroke="'+TF.SUB+'"/>';}
+function tfSoft(sh){return sh.replace('<S>','fill="'+TF.ACC+'" fill-opacity=".15" stroke="'+TF.ACC+'" stroke-width="1.5"');}
+var TFS='fill="'+TF.ACC+'" fill-opacity=".15" stroke="'+TF.ACC+'" stroke-width="1.5"';
+var TFB='fill="'+TF.INK+'" fill-opacity=".88"';
+var TFL='fill="none" stroke="'+TF.SUB+'" stroke-width="1.6"';
+function tfBone(x1,y1,x2,y2,t){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+TF.INK+'" stroke-opacity=".88" stroke-width="'+t+'" stroke-linecap="round"/>';}
+function tfCap(s){return tfT(160,150,s,{a:'middle',sz:12,c:TF.SUB});}
+function tfFoot(cx,cy,r,sc){sc=sc||1;var t='';for(var i=-2;i<=2;i++)t+='<ellipse cx="'+(i*6.5)+'" cy="'+(-36-(2-Math.abs(i))*2)+'" rx="2.8" ry="5" '+TFB+'/>';
+  return '<g transform="translate('+cx+' '+cy+') rotate('+r+') scale('+sc+')"><path d="M-11 -30 C-14 -10 -11 18 -6 32 C-2 38 8 38 11 30 C14 14 13 -12 11 -30 Z" '+TFS+'/><path d="M-5 -26 L5 -26 L4 14 L-4 14Z" '+TFB+' fill-opacity=".5"/>'+t+'</g>';}
+function trFig(k){
+  var f=TRFIG[k];if(!f)return '';var s='',I=TF.INK,S=TF.SUB,A=TF.ACC;
+  var K=f[0];
+  if(K==='list'){return '<div class="tr-fig tr-list"><div class="tr-lh">'+f[1]+'</div>'+f[2].map(function(r){return '<div class="tr-li"><span class="tr-ic">'+trIcon(r[0])+'</span><span>'+r[1]+'</span></div>'}).join('')+'</div>';}
+  if(K==='two90'){
+    s+='<circle cx="160" cy="76" r="30" '+TFS+'/><circle cx="160" cy="76" r="11" '+TFB+'/>'
+     +tfTube(160,32,160,60)+tfBeam(160,32,160,116,30)+tfDet(118,118,84,7)
+     +tfTube(30,76,60,76)+tfBeam(36,76,256,76,26)+tfDet(258,48,7,56)
+     +tfT(172,50,'AP',{w:700,c:A,sz:13})+tfT(40,58,'LATERAL',{w:700,c:A,sz:13})+tfCap('Lo que una proyección oculta, la otra lo muestra');}
+  else if(K==='near'){[['Lejos del detector',0,0,78],['Pegado al detector',164,1,104]].forEach(function(q){var x=q[1],ok=q[2],oy=q[3],sx=x+78,sy=46,k2=(112-sy)/(oy-sy),w=40,sw=w*k2;
+    s+=tfTtl(x,q[0],ok)+tfTube(sx,sy-2,sx,sy+30)+'<polygon points="'+sx+','+sy+' '+(sx-sw/2)+',112 '+(sx+sw/2)+',112" fill="'+A+'" fill-opacity=".14"/>'
+     +'<line x1="'+sx+'" y1="'+sy+'" x2="'+(sx-sw/2)+'" y2="112" stroke="'+A+'" stroke-width="1.5"/><line x1="'+sx+'" y1="'+sy+'" x2="'+(sx+sw/2)+'" y2="112" stroke="'+A+'" stroke-width="1.5"/>'
+     +'<rect x="'+(sx-w/2)+'" y="'+oy+'" width="'+w+'" height="9" rx="4" '+TFB+'/>'+tfDet(x+6,112,144,7)
+     +'<line x1="'+(sx-sw/2)+'" y1="108" x2="'+(sx+sw/2)+'" y2="108" stroke="'+(ok?TF.OK:TF.BAD)+'" stroke-width="3"/>'
+     +tfT(sx,138,ok?'Casi tamaño real':'Se agranda ×'+k2.toFixed(1).replace('.',','),{a:'middle',w:700,c:ok?TF.OK:TF.BAD});});}
+  else if(K==='clav'){var a=20*Math.PI/180,tx=150,ty=98,L=62,sx=tx+L*Math.sin(a),sy=ty-L*Math.cos(a);
+    s+='<rect x="60" y="86" width="190" height="30" rx="14" '+TFS+'/><circle cx="48" cy="102" r="13" '+TFS+'/>'+tfBone(118,100,182,94,6)+'<ellipse cx="178" cy="104" rx="22" ry="9" '+TFB+' fill-opacity=".25"/>'
+     +tfDet(70,120,170,6)+'<line x1="'+tx+'" y1="'+(ty-46)+'" x2="'+tx+'" y2="'+ty+'" stroke="'+S+'" stroke-dasharray="3 3"/>'
+     +tfTube(sx,sy,tx,ty)+tfBeam(sx,sy+2,tx-(sx-tx)*0.2,120,12)
+     +'<path d="M150 60 A38 38 0 0 1 '+(tx+38*Math.sin(a))+' '+(ty-38*Math.cos(a))+'" fill="none" stroke="'+A+'" stroke-width="2"/>'
+     +tfT(196,30,'15–30° hacia la cabeza',{w:700,c:A})+tfT(30,82,'cabeza',{sz:11})+tfT(262,104,'pies',{sz:11})+tfCap('La clavícula se proyecta sobre el pulmón, libre de escápula');}
+  else if(K==='swim'){
+    s+=tfDet(52,22,7,100)+'<circle cx="170" cy="34" r="15" '+TFS+'/>';
+    for(var i=0;i<7;i++)s+='<rect x="'+(165)+'" y="'+(52+i*7.6)+'" width="10" height="6" rx="2" '+(i==6?'fill="'+A+'"':TFB)+'/>';
+    s+='<path d="M170 100 Q140 96 118 104 L112 48" fill="none" stroke="'+S+'" stroke-width="9" stroke-linecap="round" stroke-opacity=".5"/><path d="M170 102 Q198 104 214 118" fill="none" stroke="'+S+'" stroke-width="9" stroke-linecap="round" stroke-opacity=".5"/>'
+     +tfTube(262,92,66,106)+tfBeam(262,92,66,106,10)+tfT(188,86,'C7–T1',{w:700,c:A})+tfT(66,16,'detector',{sz:11})
+     +tfT(118,40,'brazo arriba',{a:'middle',sz:11})+tfT(218,134,'hombro bajo',{a:'middle',sz:11})+tfT(240,60,'5–7° caudal',{w:700,c:A,a:'middle'})+tfCap('Un hombro sube y el otro baja: C7–T1 queda libre');}
+  else if(K==='foot2'){
+    s+=tfTtl(0,'AP · 10° al talón')+tfDet(8,108,144,7)+'<path d="M24 106 L128 106 L138 90 L108 80 L44 88 Z" '+TFS+'/><path d="M44 100 L108 100 L110 92 L48 92Z" '+TFB+' fill-opacity=".55"/>'
+     +tfTube(128,32,100,90)+tfBeam(128,34,100,92,9)+tfT(12,64,'talón',{sz:11})+tfT(124,128,'dedos',{sz:11,a:'middle'})
+     +tfTtl(164,'Oblicua · 30–45°')+'<rect x="172" y="30" width="140" height="92" rx="4" fill="'+S+'" fill-opacity=".28" stroke="'+S+'"/>'
+     +'<line x1="242" y1="30" x2="242" y2="122" stroke="'+S+'" stroke-dasharray="3 3"/>'+tfFoot(242,82,-38,1.05)
+     +'<path d="M242 40 A40 40 0 0 0 '+(242-40*Math.sin(38*Math.PI/180))+' '+(82-40*Math.cos(38*Math.PI/180)+2)+'" fill="none" stroke="'+A+'" stroke-width="2"/>'+tfT(160,138,'Vista lateral · y vista desde arriba (detector sombreado)',{sz:11,a:'middle'});}
+  else if(K==='horiz'){
+    s+='<line x1="60" y1="108" x2="250" y2="108" stroke="'+S+'" stroke-width="3"/><ellipse cx="150" cy="92" rx="44" ry="16" '+TFS+'/><circle cx="150" cy="92" r="6" '+TFB+'/>'
+     +tfTube(22,80,70,80)+tfBeam(28,80,258,80,14)+tfDet(262,36,8,78)
+     +tfT(150,40,'RAYO HORIZONTAL',{a:'middle',w:700,c:A,sz:13})+tfT(266,30,'detector',{a:'middle',sz:11})+tfT(150,124,'Paciente tumbado, sin moverlo',{a:'middle',sz:11})+tfCap(f[1]+': el tubo y el detector se colocan a los lados');}
+  else if(K==='rot'){var sub=f[1],d=f[2];
+    function shape(cx,r){var o='';
+      if(sub==='foot')o=tfFoot(cx,76,r,1);
+      else if(sub==='feet')o=tfFoot(cx-17,76,r,.8)+tfFoot(cx+17,76,-r,.8);
+      else if(sub==='torso')o='<g transform="translate('+cx+' 70) rotate('+r+')"><ellipse rx="20" ry="40" '+TFS+'/><ellipse rx="9" ry="22" '+TFB+' fill-opacity=".25"/><line x1="-14" y1="-30" x2="-14" y2="18" stroke="'+I+'" stroke-width="5" stroke-linecap="round"/></g>';
+      else o='<rect x="'+(cx-8)+'" y="82" width="16" height="40" rx="5" '+TFS+'/><g transform="translate('+cx+' 82) rotate('+r+')"><rect x="-13" y="-22" width="26" height="24" rx="6" '+TFS+'/><line x1="-8" y1="-22" x2="-8" y2="-56" stroke="'+I+'" stroke-width="5" stroke-linecap="round"/><line x1="-2.7" y1="-22" x2="-2.7" y2="-60" stroke="'+I+'" stroke-width="5" stroke-linecap="round"/><line x1="2.7" y1="-22" x2="2.7" y2="-58" stroke="'+I+'" stroke-width="5" stroke-linecap="round"/><line x1="8" y1="-22" x2="8" y2="-52" stroke="'+I+'" stroke-width="5" stroke-linecap="round"/></g>';
+      return o;}
+    [['Sin girar',0,0],[f[3],164,1]].forEach(function(q,i){var x=q[1],cx=x+78;
+      s+=tfTtl(x,i?'Con giro':'Sin girar',i)+'<rect x="'+(x+8)+'" y="26" width="140" height="92" rx="4" fill="'+S+'" fill-opacity=".25" stroke="'+S+'"/><line x1="'+cx+'" y1="26" x2="'+cx+'" y2="118" stroke="'+S+'" stroke-dasharray="3 3"/>'+shape(cx,i?d:0);});
+    s+=tfT(160,132,f[3],{a:'middle',w:700,c:A,sz:12})+tfT(160,146,f[4],{a:'middle',sz:11});}
+  else if(K==='knee'){[['Rodilla extendida',0,0,0],['Flexión de 20–30°',164,1,25]].forEach(function(q){var x=q[1],a=q[3]*Math.PI/180,kx=x+92,ky=62;
+    s+=tfTtl(x,q[0],q[2])+tfBone(x+24,ky,kx,ky,10)+tfBone(kx,ky,kx+52*Math.cos(a),ky+52*Math.sin(a),9)+'<circle cx="'+kx+'" cy="'+ky+'" r="14" '+TFS+'/><circle cx="'+(kx+4)+'" cy="'+(ky-17)+'" r="7" '+TFB+'/>'
+     +(q[2]?'<line x1="'+kx+'" y1="'+ky+'" x2="'+(kx+52)+'" y2="'+ky+'" stroke="'+S+'" stroke-dasharray="3 3"/><path d="M'+(kx+34)+' '+ky+' A34 34 0 0 1 '+(kx+34*Math.cos(a))+' '+(ky+34*Math.sin(a))+'" fill="none" stroke="'+A+'" stroke-width="2.2"/>'+tfT(kx+6,ky+50,'20–30°',{w:700,c:A}):'')
+     +tfT(x+78,128,q[2]?'Rótula libre: se ve el derrame':'Rótula bloqueada',{a:'middle',sz:11});});
+    s+=tfCap('Lateral: que los cóndilos femorales se superpongan');}
+  else if(K==='decub'){[['Derrame',0,0,'lado afecto ABAJO'],['Neumotórax',164,1,'lado afecto ARRIBA']].forEach(function(q){var x=q[1],i=q[2],cx=x+70;
+    s+=tfT(x+2,16,q[0],{w:700,c:I,sz:12.5})+tfT(x+2,30,q[3],{w:700,c:A,sz:11.5})+'<line x1="'+(x+6)+'" y1="112" x2="'+(x+134)+'" y2="112" stroke="'+S+'" stroke-width="3"/><ellipse cx="'+cx+'" cy="82" rx="54" ry="26" '+TFS+'/>'
+     +'<ellipse cx="'+cx+'" cy="94" rx="40" ry="13" '+TFS+'/><ellipse cx="'+cx+'" cy="70" rx="40" ry="12" '+TFS+'/>'
+     +(i?'<ellipse cx="'+cx+'" cy="66" rx="30" ry="5" fill="#fff" fill-opacity=".85"/>'+tfT(cx,52,'aire ↑',{a:'middle',w:700,c:A}):'<ellipse cx="'+cx+'" cy="97" rx="36" ry="8" fill="'+A+'" fill-opacity=".6"/>'+tfT(cx,52,'líquido ↓',{a:'middle',w:700,c:A}))
+     +'';});
+    s+=tfT(160,132,'Rayo horizontal con el paciente tumbado de lado',{a:'middle',sz:11})+tfCap('El líquido cae abajo y el aire sube: se ven a contraluz');}
+  else if(K==='lumb'){[['Rodillas rectas',0,0],['Rodillas flexionadas',164,1]].forEach(function(q){var x=q[1],i=q[2];
+    s+=tfTtl(x,q[0],i)+'<line x1="'+(x+4)+'" y1="108" x2="'+(x+150)+'" y2="108" stroke="'+S+'" stroke-width="3"/>'
+     +'<path d="M'+(x+46)+' 104 '+(i?'L'+(x+142)+' 104':'Q'+(x+94)+' 72 '+(x+142)+' 104')+'" fill="none" stroke="'+A+'" stroke-width="7" stroke-linecap="round"/>'
+     +(i?'<path d="M'+(x+46)+' 100 L'+(x+22)+' 74 L'+(x+6)+' 104" fill="none" stroke="'+S+'" stroke-width="7" stroke-linecap="round" stroke-opacity=".6"/>':'<path d="M'+(x+46)+' 104 L'+(x+6)+' 104" fill="none" stroke="'+S+'" stroke-width="7" stroke-linecap="round" stroke-opacity=".6"/>')
+     +tfT(x+(i?106:80),(i?92:62),i?'columna plana':'lordosis',{a:'middle',w:700,c:i?TF.OK:TF.BAD,sz:12});});
+    s+=tfT(160,130,'Vista de lado · paciente en decúbito supino',{a:'middle',sz:11})+tfCap('Plana: se ven mejor los espacios discales');}
+  else if(K==='chest'){[['Hombros atrás',0,0],['Hombros adelante',164,1]].forEach(function(q){var x=q[1],i=q[2],cx=x+78;
+    s+=tfTtl(x,q[0],i)+'<ellipse cx="'+cx+'" cy="66" rx="52" ry="28" '+TFS+'/><ellipse cx="'+(cx-22)+'" cy="66" rx="16" ry="19" fill="'+I+'" fill-opacity=".18"/><ellipse cx="'+(cx+22)+'" cy="66" rx="16" ry="19" fill="'+I+'" fill-opacity=".18"/>'
+     +(i?'<path d="M'+(cx-60)+' 46 Q'+(cx-68)+' 66 '+(cx-56)+' 86" '+TFL+' stroke-width="6"/><path d="M'+(cx+60)+' 46 Q'+(cx+68)+' 66 '+(cx+56)+' 86" '+TFL+' stroke-width="6"/>'
+        :'<path d="M'+(cx-36)+' 40 Q'+(cx-20)+' 66 '+(cx-34)+' 90" '+TFL+' stroke-width="6"/><path d="M'+(cx+36)+' 40 Q'+(cx+20)+' 66 '+(cx+34)+' 90" '+TFL+' stroke-width="6"/>')
+     +tfDet(cx-50,110,100,6)+tfT(cx,128,i?'Escápulas fuera del pulmón':'Escápulas sobre el pulmón',{a:'middle',w:700,c:i?TF.OK:TF.BAD,sz:11.5});});
+    s+=tfCap('Corte desde arriba · el detector queda delante del pecho');}
+  else if(K==='wrist'){[['Rotada',0,0],['Bien: lateral estricto',164,1]].forEach(function(q){var x=q[1],i=q[2],d=i?0:13;
+    s+=tfTtl(x,q[0],i)+tfBone(x+16,62,x+92,62,12)+'<line x1="'+(x+16)+'" y1="'+(62+d)+'" x2="'+(x+92)+'" y2="'+(62+d)+'" stroke="'+S+'" stroke-width="7" stroke-linecap="round"/>'
+     +'<circle cx="'+(x+112)+'" cy="62" r="13" '+TFS+'/><circle cx="'+(x+114)+'" cy="'+(62+d*.8)+'" r="6" fill="'+A+'"/>'
+     +tfT(x+54,92,'radio y cúbito',{a:'middle',sz:11})+tfT(x+114,92,'pisiforme',{a:'middle',sz:11})+tfT(x+78,118,i?'Superpuestos':'Separados',{a:'middle',w:700,c:i?TF.OK:TF.BAD,sz:12});});
+    s+=tfCap('El pisiforme debe quedar sobre el escafoides');}
+  else if(K==='lumbl'){[['Sin cuña',0,0],['Con cuña',164,1]].forEach(function(q){var x=q[1],i=q[2];
+    s+=tfTtl(x,q[0],i)+'<line x1="'+(x+6)+'" y1="112" x2="'+(x+150)+'" y2="112" stroke="'+S+'" stroke-width="3"/>'
+     +'<rect x="'+(x+16)+'" y="'+(i?66:78)+'" width="124" height="'+(i?34:26)+'" rx="14" '+TFS+' transform="'+(i?'':'rotate(0)')+'"/>'
+     +'<path d="M'+(x+22)+' '+(i?84:88)+' '+(i?'L'+(x+134)+' 84':'Q'+(x+78)+' 112 '+(x+134)+' 88')+'" fill="none" stroke="'+I+'" stroke-width="5" stroke-linecap="round"/>'
+     +(i?'<polygon points="'+(x+58)+',112 '+(x+98)+',112 '+(x+78)+',98" fill="'+A+'" fill-opacity=".7"/>':'')
+     +tfT(x+78,132,i?'Columna paralela a la mesa':'La columna se hunde',{a:'middle',w:700,c:i?TF.OK:TF.BAD,sz:11.5});});
+    s+=tfCap('Visto desde detrás · rodillas flexionadas, rayo en L3');}
+  else if(K==='yesc'){
+    s+=tfDet(262,24,8,96)+'<g transform="translate(150 74) rotate(50)"><ellipse rx="22" ry="42" '+TFS+'/><ellipse rx="10" ry="24" '+TFB+' fill-opacity=".22"/></g>'
+     +'<line x1="168" y1="52" x2="236" y2="52" stroke="'+I+'" stroke-width="6" stroke-linecap="round"/><circle cx="238" cy="52" r="5" '+TFB+'/>'
+     +tfTube(18,52,60,52)+tfBeam(24,52,258,52,12)+'<line x1="150" y1="22" x2="150" y2="126" stroke="'+S+'" stroke-dasharray="3 3"/>'
+     +'<path d="M150 34 A40 40 0 0 1 '+(150+40*Math.sin(50*Math.PI/180))+' '+(74-40*Math.cos(50*Math.PI/180))+'" fill="none" stroke="'+A+'" stroke-width="2.2"/>'
+     +tfT(204,98,'45–60°',{w:700,c:A,sz:13})+tfT(160,18,'Y escapular (vista desde arriba)',{a:'middle',w:700,c:I})+tfT(62,38,'rayo paralelo al omóplato',{sz:11,c:A})
+     +tfT(150,138,'Lado afecto contra el detector · omóplato en perfil',{a:'middle',sz:11})+'<text x="0" y="0"></text>';}
+  else if(K==='pat'){
+    s+=tfBone(26,44,116,66,11)+tfBone(116,66,150,116,9)+'<circle cx="120" cy="52" r="8" '+TFB+'/><circle cx="116" cy="66" r="15" '+TFS+'/>'
+     +tfTube(262,118,224,92)+tfBeam(258,116,38,40,10)+tfDet(14,18,30,8)+'<rect x="12" y="22" width="6" height="40" '+TFB+' fill-opacity="0"/>'
+     +tfT(176,24,'El rayo pasa por',{w:700,c:I})+tfT(176,38,'la articulación',{w:700,c:I})+tfT(176,52,'rótula–tróclea',{w:700,c:A})+tfT(40,12,'detector',{sz:11})+tfT(182,82,'rodilla flexionada',{sz:11})
+     +tfCap('Más flexión de rodilla → ajusta el ángulo del rayo');}
+  else if(K==='cerv'){[['Hombros altos',0,0],['Hombros bajos',164,1]].forEach(function(q){var x=q[1],i=q[2],cx=x+64,sy=i?102:78;
+    s+=tfTtl(x,q[0],i)+'<circle cx="'+cx+'" cy="38" r="12" '+TFS+'/>';
+    for(var j=0;j<7;j++)s+='<rect x="'+(cx-5)+'" y="'+(52+j*8)+'" width="10" height="6" rx="2" '+(j==6?'fill="'+A+'"':TFB)+'/>';
+    s+='<path d="M'+(cx-46)+' '+(sy+16)+' Q'+cx+' '+(sy-14)+' '+(cx+46)+' '+(sy+16)+'" fill="none" stroke="'+S+'" stroke-width="12" stroke-linecap="round" stroke-opacity=".5"/>'
+     +tfT(cx+16,112-(i?0:34)+(i?0:0)+(i?-4:0),'',{})+tfT(cx+12,106,'C7',{w:700,c:A})+tfT(x+78,128,i?'C7 se ve':'C7 tapada',{a:'middle',w:700,c:i?TF.OK:TF.BAD,sz:12});});
+    s+=tfCap('Pide que baje los hombros y expone en espiración');}
+  else if(K==='fing'){[['Superpuestos',0,0,[-9,-3,3,9]],['Separados',164,1,[-44,-15,15,44]]].forEach(function(q){var x=q[1],i=q[2],cx=x+78;
+    s+=tfTtl(x,q[0],i)+'<rect x="'+(cx-28)+'" y="86" width="56" height="26" rx="10" '+TFS+'/>';
+    q[3].forEach(function(o){s+=tfBone(cx+o*.35,88,cx+o,34,7);});
+    s+=tfT(cx,132,i?'Se ve cada dedo':'Se tapan entre sí',{a:'middle',w:700,c:i?TF.OK:TF.BAD,sz:12});});
+    s+=tfCap('Abre los dedos en PA y oblicua de mano');}
+  else if(K==='grid'){[['Fino (<10 cm)',0,14],['Grueso (>10 cm)',164,40]].forEach(function(q){var x=q[1],t=q[2],cx=x+78,top=96-t;
+    s+=tfT(x+2,16,q[0],{w:700,c:I,sz:12})+tfTube(cx,46,cx,70)+tfBeam(cx,48,cx,top,18)+'<rect x="'+(cx-30)+'" y="'+top+'" width="60" height="'+t+'" rx="5" '+TFS+'/>'
+     +(x?'<line x1="'+(cx+30)+'" y1="'+(top+t/2)+'" x2="'+(cx+62)+'" y2="'+(top+t/2+24)+'" stroke="'+TF.BAD+'" stroke-width="1.6" stroke-dasharray="3 3"/><line x1="'+(cx-30)+'" y1="'+(top+t/2)+'" x2="'+(cx-62)+'" y2="'+(top+t/2+24)+'" stroke="'+TF.BAD+'" stroke-width="1.6" stroke-dasharray="3 3"/>'
+         +[0,1,2,3,4,5,6,7,8,9].map(function(j){return '<line x1="'+(cx-45+j*10)+'" y1="100" x2="'+(cx-45+j*10)+'" y2="108" stroke="'+I+'" stroke-width="2.4"/>'}).join('')
+         +tfT(cx,128,'con rejilla',{a:'middle',sz:12,w:700,c:TF.BAD}):tfT(cx,128,'sin rejilla',{a:'middle',sz:12,w:700,c:TF.OK}))
+     +tfDet(x+8,110,140,7);});
+    s+=tfCap('Más espesor = más dispersión = rejilla');}
+  else if(K==='r15'){var rows=[['70 kVp · 20 mAs',70,'exposición de referencia',S],['80 kVp (+15%) · 10 mAs',70,'misma exposición, menos dosis',TF.OK],['80 kVp (+15%) · 20 mAs',140,'el doble: sobreexpuesta',TF.BAD]];
+    rows.forEach(function(r,i){var y=14+i*42;s+=tfT(8,y+8,r[0],{w:700,c:I,sz:12.5})+'<rect x="8" y="'+(y+14)+'" width="'+r[1]*1.1+'" height="14" rx="4" fill="'+r[3]+'" fill-opacity=".75"/>'+tfT(14+r[1]*1.1,y+26,r[2],{c:r[3],w:600,sz:11.5});});
+    s+=tfCap('+15% de kVp equivale a duplicar los mAs');}
+  else if(K==='arms'){[['Brazos abajo',0,0],['Brazos arriba',164,1]].forEach(function(q){var x=q[1],i=q[2],cx=x+60;
+    s+=tfTtl(x,q[0],i)+'<circle cx="'+cx+'" cy="38" r="11" '+TFS+'/><ellipse cx="'+cx+'" cy="82" rx="22" ry="34" '+TFS+'/><ellipse cx="'+(cx-3)+'" cy="76" rx="12" ry="22" fill="'+I+'" fill-opacity=".2"/>'
+     +(i?'<line x1="'+cx+'" y1="58" x2="'+(cx+10)+'" y2="26" stroke="'+I+'" stroke-width="7" stroke-linecap="round" stroke-opacity=".85"/>':'<line x1="'+cx+'" y1="60" x2="'+(cx+4)+'" y2="104" stroke="'+I+'" stroke-width="8" stroke-linecap="round" stroke-opacity=".85"/>')
+     +tfT(x+78,128,i?'Pulmón libre':'Brazos sobre el pulmón',{a:'middle',w:700,c:i?TF.OK:TF.BAD,sz:11.5});});
+    s+=tfCap('Vista de lado · cruza los brazos sobre la cabeza');}
+  else if(K==='imm'){
+    s+='<rect x="24" y="22" width="150" height="104" rx="8" fill="'+A+'" fill-opacity=".08" stroke="'+A+'" stroke-dasharray="5 4"/>'+tfT(30,16,'Haz de rayos',{c:A,w:700})
+     +'<circle cx="99" cy="46" r="11" '+TFS+'/><ellipse cx="99" cy="86" rx="21" ry="30" '+TFS+'/><rect x="68" y="70" width="62" height="6" rx="3" fill="'+A+'"/><rect x="68" y="92" width="62" height="6" rx="3" fill="'+A+'"/>'
+     +'<rect x="40" y="62" width="16" height="30" rx="5" fill="'+S+'" fill-opacity=".6"/><rect x="142" y="62" width="16" height="30" rx="5" fill="'+S+'" fill-opacity=".6"/>'
+     +tfBadge(1,24,138)+tfT(38,142,'Velcro + sacos de arena',{c:TF.OK,w:700})
+     +'<circle cx="250" cy="54" r="14" '+TFS+'/><path d="M226 100 Q250 74 274 100 L274 124 L226 124 Z" '+TFS+'/><rect x="232" y="94" width="36" height="28" rx="4" fill="'+TF.SUB+'" fill-opacity=".5"/>'
+     +tfT(250,22,'Familiar',{a:'middle',w:700,c:I})+tfT(250,36,'delantal plomado',{a:'middle',sz:11})+tfT(250,140,'FUERA del haz',{a:'middle',w:700,c:TF.OK});}
+  else if(K==='fem'){
+    s+='<rect x="12" y="30" width="296" height="70" rx="8" fill="'+A+'" fill-opacity=".08" stroke="'+A+'" stroke-dasharray="5 4"/>'+tfBone(48,66,266,66,12)
+     +'<circle cx="38" cy="66" r="17" '+TFS+'/><circle cx="38" cy="66" r="9" '+TFB+'/><ellipse cx="272" cy="66" rx="16" ry="18" '+TFS+'/>'
+     +'<path d="M150 54 L162 78 M162 54 L150 78" stroke="'+TF.BAD+'" stroke-width="4" stroke-linecap="round"/>'
+     +tfT(38,112,'cadera',{a:'middle',w:700,c:I})+tfT(272,112,'rodilla',{a:'middle',w:700,c:I})+tfT(156,48,'fractura de la diáfisis',{a:'middle',w:700,c:TF.BAD,sz:11.5})+tfT(160,22,'El campo incluye las dos articulaciones',{a:'middle',w:700,c:A})+tfCap('Así no se pierde una lesión asociada');}
+  else if(K==='cast'){[['Sin yeso',0,0],['Con yeso: +5–10 kVp',164,1]].forEach(function(q){var x=q[1],i=q[2],cx=x+78;
+    s+=tfT(x+2,16,q[0],{w:700,c:I,sz:12.5})+'<circle cx="'+cx+'" cy="72" r="'+(i?30:24)+'" '+TFS+'/>'+(i?'<circle cx="'+cx+'" cy="72" r="30" fill="none" stroke="'+S+'" stroke-opacity=".55" stroke-width="9"/>':'')+'<circle cx="'+cx+'" cy="72" r="9" '+TFB+'/>'
+     +[-18,0,18].map(function(o){return '<line x1="'+(cx+o)+'" y1="26" x2="'+(cx+o)+'" y2="'+(i?42:104)+'" stroke="'+A+'" stroke-width="'+(i?3:3)+'"/>'+(i?'<line x1="'+(cx+o)+'" y1="102" x2="'+(cx+o)+'" y2="108" stroke="'+A+'" stroke-width="1.5" stroke-dasharray="2 3"/>':'')}).join('')
+     +tfDet(x+8,108,140,7)+tfT(x+78,128,i?'El yeso frena parte del haz':'Haz sin obstáculos',{a:'middle',sz:11.5,w:600});});
+    s+=tfCap('Yeso: sube unos 5–10 kVp · fibra de vidrio: menos');}
+  else if(K==='rib'){[['Dolor ANTERIOR: PA',0,0],['Dolor POSTERIOR: AP',164,1]].forEach(function(q){var x=q[1],i=q[2],cx=x+78;
+    s+=tfT(x+2,16,q[0],{w:700,c:I,sz:12.5})+'<ellipse cx="'+cx+'" cy="68" rx="52" ry="28" '+TFS+'/><ellipse cx="'+(cx-20)+'" cy="68" rx="15" ry="18" fill="'+I+'" fill-opacity=".18"/><ellipse cx="'+(cx+20)+'" cy="68" rx="15" ry="18" fill="'+I+' " fill-opacity=".18"/>'
+     +tfDet(cx-50,i?108:26,100,6)+'<circle cx="'+(cx-30)+'" cy="'+(i?88:48)+'" r="5" fill="'+TF.BAD+'"/><line x1="'+cx+'" y1="'+(i?24:112)+'" x2="'+cx+'" y2="'+(i?58:78)+'" stroke="'+A+'" stroke-width="2" stroke-dasharray="5 4"/>'
+     +tfT(cx+8,i?36:104,'rayo',{c:A,sz:11})+tfT(cx-36,i?100:46,'',{})+tfT(x+78,130,'BB en el punto doloroso',{a:'middle',sz:11,c:TF.BAD,w:600});});
+    s+=tfT(160,150,'Vista desde arriba · el BB queda del lado del detector',{a:'middle',sz:11});}
+  else if(K==='mouth'){
+    s+=tfDet(60,122,200,6)+'<ellipse cx="160" cy="82" rx="38" ry="36" '+TFS+'/><path d="M154 48 L160 38 L166 48" '+TFL+'/>'
+     +'<rect x="144" y="76" width="32" height="14" rx="6" fill="'+S+'" fill-opacity=".6"/><rect x="150" y="66" width="20" height="6" rx="2" '+TFB+'/><rect x="150" y="94" width="20" height="6" rx="2" '+TFB+'/>'
+     +tfTube(160,26,160,52)+tfBeam(160,26,160,120,14)+'<line x1="160" y1="52" x2="160" y2="114" stroke="'+TF.OK+'" stroke-width="2.4"/>'
+     +tfT(206,48,'línea oclusal',{w:700,c:TF.OK})+tfT(206,62,'(dientes superiores',{sz:11})+tfT(206,74,'a mastoides)',{sz:11})+tfT(12,58,'perpendicular',{w:700,c:I})+tfT(12,71,'al detector',{w:700,c:I})
+     +tfT(12,92,'Si no se ve:',{w:700,c:I})+tfT(12,105,'Fuchs o mandíbula',{sz:11})+tfT(12,117,'oscilante',{sz:11})+tfCap('Boca abierta · paciente tumbado');}
+  else if(K==='ng'){
+    s+='<rect x="96" y="8" width="128" height="124" rx="8" fill="'+A+'" fill-opacity=".08" stroke="'+A+'" stroke-dasharray="5 4"/>'
+     +'<ellipse cx="160" cy="52" rx="52" ry="34" '+TFS+'/><ellipse cx="140" cy="50" rx="17" ry="24" fill="'+I+'" fill-opacity=".18"/><ellipse cx="180" cy="50" rx="17" ry="24" fill="'+I+'" fill-opacity=".18"/>'
+     +'<path d="M160 10 L160 70 Q160 100 184 104" fill="none" stroke="'+A+'" stroke-width="3"/><ellipse cx="184" cy="106" rx="22" ry="14" '+TFS+'/><circle cx="184" cy="104" r="5" fill="'+TF.BAD+'"/>'
+     +tfT(6,30,'Incluye desde',{w:700,c:I})+tfT(6,44,'los ápices…',{sz:11})+tfT(6,112,'…hasta el abdomen',{sz:11})+tfT(6,125,'superior',{sz:11})+tfT(236,100,'punta de la',{w:700,c:TF.BAD,sz:11.5})+tfT(236,114,'sonda en el',{w:700,c:TF.BAD,sz:11.5})+tfT(236,128,'estómago',{w:700,c:TF.BAD,sz:11.5})+tfCap('');}
+
+  else if(K==='coll'){[['Campo grande',0,0],['Campo cerrado',164,1]].forEach(function(q){var x=q[1],i=q[2],cx=x+78,w=i?16:44;
+    s+=tfTtl(x,q[0],i)+tfTube(cx,40,cx,66)+'<polygon points="'+cx+',42 '+(cx-w)+',84 '+(cx+w)+',84" fill="'+A+'" fill-opacity=".16"/><line x1="'+cx+'" y1="42" x2="'+cx+'" y2="84" stroke="'+A+'" stroke-width="2" stroke-dasharray="5 4"/>'
+     +'<rect x="'+(cx-46)+'" y="84" width="92" height="22" rx="5" '+TFS+'/>'
+     +(i?'':[-60,-44,44,60].map(function(o){return '<line x1="'+(cx+o*.7)+'" y1="95" x2="'+(cx+o*1.45)+'" y2="'+(95+(o<0?-14:-14)*0+16)+'" stroke="'+TF.BAD+'" stroke-width="1.6" stroke-dasharray="3 3"/>'}).join('')+[-52,52].map(function(o){return '<line x1="'+(cx+o*.5)+'" y1="90" x2="'+(cx+o*1.4)+'" y2="76" stroke="'+TF.BAD+'" stroke-width="1.6" stroke-dasharray="3 3"/>'}).join(''))
+     +tfDet(x+8,112,140,6)+tfT(x+78,134,i?'Poca dispersión':'Mucha dispersión',{a:'middle',w:700,c:i?TF.OK:TF.BAD,sz:11.5});});
+    s+=tfCap('Cierra el campo a la zona de interés');}
+  else if(K==='sid'){[['AP a 100 cm',0,0,74],['PA de pie a 180 cm',164,1,38]].forEach(function(q){var x=q[1],i=q[2],cx=x+78,sy=q[3],oy=92,w=30,sw=w*(116-sy)/(oy-sy);
+    s+=tfT(x+2,16,q[0],{w:700,c:I,sz:12.5})+'<circle cx="'+cx+'" cy="'+sy+'" r="4" fill="'+S+'"/>'+tfTube(cx,sy,cx,sy+30)
+     +'<polygon points="'+cx+','+sy+' '+(cx-sw/2)+',116 '+(cx+sw/2)+',116" fill="'+A+'" fill-opacity=".14"/>'
+     +'<ellipse cx="'+cx+'" cy="'+(oy+3)+'" rx="'+(w/2)+'" ry="7" '+TFB+' fill-opacity=".8"/>'+tfDet(x+8,116,140,6)
+     +'<line x1="'+(cx-sw/2)+'" y1="112" x2="'+(cx+sw/2)+'" y2="112" stroke="'+(i?TF.OK:TF.BAD)+'" stroke-width="3"/>'
+     +tfT(x+78,140,i?'Corazón casi real':'Corazón agrandado',{a:'middle',w:700,c:i?TF.OK:TF.BAD,sz:11.5});});
+    s+=tfT(160,152,'Más distancia = menos magnificación',{a:'middle',sz:11});}
+  else if(K==='qchest'){
+    s+='<path d="M92 24 Q160 4 228 24 L240 126 L80 126 Z" '+TFS+'/><ellipse cx="127" cy="76" rx="30" ry="38" fill="'+I+'" fill-opacity=".14"/><ellipse cx="193" cy="76" rx="30" ry="38" fill="'+I+'" fill-opacity=".14"/>'
+     +'<line x1="160" y1="22" x2="160" y2="124" stroke="'+S+'" stroke-dasharray="3 3"/>'
+     +'<line x1="156" y1="30" x2="110" y2="22" stroke="'+I+'" stroke-width="4" stroke-linecap="round"/><line x1="164" y1="30" x2="210" y2="22" stroke="'+I+'" stroke-width="4" stroke-linecap="round"/>'
+     +[0,1,2,3,4,5,6,7,8,9].map(function(j){var y=42+j*8;return '<path d="M'+(100+j*1)+' '+(y-4)+' Q'+(128)+' '+(y+4)+' '+(156)+' '+(y-4)+'" fill="none" stroke="'+I+'" stroke-opacity=".5" stroke-width="1.6"/>'}).join('')
+     +'<path d="M96 112 Q127 96 158 112" fill="none" stroke="'+A+'" stroke-width="2.5"/>'+tfT(32,52,'Clavículas',{w:700,c:A,sz:11.5})+tfT(32,65,'simétricas',{w:700,c:A,sz:11.5})+tfT(32,78,'(sin giro)',{sz:11})
+     +tfT(240,60,'9–10 arcos',{w:700,c:A,sz:11.5})+tfT(240,73,'posteriores',{w:700,c:A,sz:11.5})+tfT(240,86,'(buena',{sz:11})+tfT(240,98,'inspiración)',{sz:11})+tfCap('Los dos criterios de un PA de tórax correcto');}
+  else if(K==='radh'){
+    s+=tfDet(24,112,270,7)+tfBone(112,34,112,102,10)+tfBone(112,102,262,102,9)+'<circle cx="118" cy="94" r="10" '+TFS+'/><circle cx="120" cy="94" r="5" fill="'+A+'"/>'
+     +tfTube(226,24,120,92)+tfBeam(226,26,120,92,8)+'<line x1="120" y1="40" x2="120" y2="92" stroke="'+S+'" stroke-dasharray="3 3"/>'
+     +'<path d="M120 62 A32 32 0 0 1 '+(120+32*Math.sin(Math.PI/4))+' '+(92-32*Math.cos(Math.PI/4))+'" fill="none" stroke="'+A+'" stroke-width="2.2"/>'
+     +tfT(14,64,'45° hacia',{w:700,c:A,sz:12})+tfT(14,78,'el hombro',{w:700,c:A,sz:12})+tfT(124,46,'húmero',{sz:11})+tfT(196,126,'antebrazo',{sz:11,a:'middle'})+tfT(78,100,'cabeza',{sz:11,a:'middle'})+tfT(78,112,'radial',{sz:11,a:'middle'})
+     +tfCap('Si no logras la oblicua: codo a 90° y rayo a 45°');}
+  else if(K==='elb3'){[['AP antebrazo',0],['AP húmero',107],['Lateral',214]].forEach(function(q,i){var x=q[1],ex=x+52;
+    s+=tfT(x+2,15,q[0],{w:700,c:I,sz:11.5})+'<line x1="'+(x+4)+'" y1="112" x2="'+(x+100)+'" y2="112" stroke="'+S+'" stroke-width="3"/>';
+    if(i==0)s+=tfBone(ex,100,ex+44,100,9)+tfBone(ex,100,x+12,62,9);
+    if(i==1)s+=tfBone(ex,100,x+8,100,9)+tfBone(ex,100,ex+40,60,9);
+    if(i==2)s+=tfBone(ex,98,x+12,98,9)+tfBone(ex,98,ex+34,76,9);
+    s+='<circle cx="'+ex+'" cy="'+(i==2?98:100)+'" r="9" '+TFS+'/>'+tfBeam(ex,36,ex,i==2?92:94,8)+tfTube(ex,36,ex,60);});
+    s+=tfT(160,132,'Lateral en flexión parcial',{a:'middle',w:600,c:A,sz:11.5})+tfCap('No fuerces la extensión');}
+  else if(K==='hands'){
+    function hand(cx,thumbRight,hl,pencil){var d=thumbRight?1:-1,o='';
+      var f=[[-15,-50],[-5,-56],[6,-52],[16,-44]];
+      o+='<rect x="'+(cx-19)+'" y="72" width="38" height="34" rx="12" fill="'+(hl?A:S)+'" fill-opacity="'+(hl?.22:.1)+'" stroke="'+(hl?A:S)+'" stroke-width="'+(hl?2:1.2)+'"/>';
+      f.forEach(function(p){o+='<line x1="'+(cx+p[0]*.6)+'" y1="74" x2="'+(cx+p[0])+'" y2="'+(74+p[1])+'" stroke="'+(hl?I:S)+'" stroke-opacity="'+(hl?.88:.4)+'" stroke-width="6" stroke-linecap="round"/>';});
+      o+='<line x1="'+(cx+d*17)+'" y1="96" x2="'+(cx+d*36)+'" y2="64" stroke="'+(hl?I:S)+'" stroke-opacity="'+(hl?.88:.4)+'" stroke-width="6" stroke-linecap="round"/>';
+      if(pencil)o+='<g transform="translate('+(cx+2)+' 34) rotate(35)"><rect x="-3" y="0" width="6" height="18" fill="'+TF.OK+'"/><polygon points="-3,18 3,18 0,25" fill="'+I+'"/></g>';
+      return o;}
+    [['Escribe con la derecha',0,1],['Escribe con la izquierda',164,0]].forEach(function(q){var x=q[1],R=q[2];
+      s+=tfT(x+2,16,q[0],{w:700,c:I,sz:12});
+      s+=hand(x+42,true,!!R,!R)+hand(x+112,false,!R,!!R);
+      s+=tfT(x+78,128,R?'RX: mano IZQUIERDA':'RX: mano DERECHA',{a:'middle',w:700,c:TF.OK,sz:12});});
+    s+=tfCap('Siempre la mano NO dominante');}
+  else if(K==='abd'){[['Inspiración',0,0,44],['Espiración',164,1,28]].forEach(function(q){var x=q[1],i=q[2],cx=x+78,dy=q[3];
+    s+=tfTtl(x,q[0],i)+'<path d="M'+(cx-46)+' 28 Q'+(cx-52)+' 76 '+(cx-40)+' 126 L'+(cx+40)+' 126 Q'+(cx+52)+' 76 '+(cx+46)+' 28 Z" '+TFS+'/>'
+     +'<path d="M'+(cx-44)+' '+(dy+30)+' Q'+cx+' '+(dy-4)+' '+(cx+44)+' '+(dy+30)+'" fill="none" stroke="'+A+'" stroke-width="3"/>'
+     +'<rect x="'+(cx-36)+'" y="'+(dy+40)+'" width="72" height="'+(116-dy-40)+'" rx="10" fill="'+I+'" fill-opacity=".14"/>'
+     +tfT(cx,(dy+58),i?'más espacio':'vísceras apiñadas',{a:'middle',sz:11,w:600,c:i?TF.OK:TF.BAD});});
+    s+=tfCap('Espiración: el diafragma sube y las vísceras se separan');}
+  else if(K==='port'){[['Detector inclinado',0,0,14],['Perpendicular al rayo',164,1,0]].forEach(function(q){var x=q[1],i=q[2],cx=x+78,a=q[3];
+    s+=tfTtl(x,q[0],i)+tfTube(cx,34,cx,60)+tfBeam(cx,36,cx,92,22)+'<rect x="'+(cx-44)+'" y="88" width="88" height="14" rx="7" '+TFS+'/>'
+     +'<g transform="rotate('+(-a)+' '+cx+' 108)"><rect x="'+(cx-44)+'" y="104" width="88" height="6" rx="2" fill="'+S+'" fill-opacity=".6" stroke="'+S+'"/></g>'
+     +'<line x1="'+(x+6)+'" y1="116" x2="'+(x+150)+'" y2="116" stroke="'+S+'" stroke-width="2" stroke-dasharray="4 3"/>'
+     +tfT(x+78,134,i?'Sin distorsión':'Imagen deformada',{a:'middle',w:700,c:i?TF.OK:TF.BAD,sz:11.5});});
+    s+=tfCap('Detector bajo el paciente · cables y tubos fuera del campo');}
+  else if(K==='stretch'){[['Sobre la camilla',0],['Directo sobre la mesa',164]].forEach(function(q,i){var x=q[1],cx=x+78;
+    s+=tfT(x+2,16,q[0],{w:700,c:I,sz:12.5})+tfTube(cx,38,cx,62)+tfBeam(cx,40,cx,(i?96:108),20)
+     +'<rect x="'+(cx-44)+'" y="80" width="88" height="14" rx="7" '+TFS+'/>'
+     +(i?'':'<rect x="'+(cx-52)+'" y="96" width="104" height="14" rx="5" fill="'+S+'" fill-opacity=".35" stroke="'+S+'"/><text x="'+cx+'" y="107" text-anchor="middle" font-size="10" fill="'+I+'" font-family="Barlow,Arial,sans-serif">colchón</text>')
+     +tfDet(cx-52,i?98:112,104,7)
+     +tfT(x+78,134,i?'Haz directo':'El colchón atenúa el haz',{a:'middle',w:700,c:i?TF.OK:TF.BAD,sz:11.5});});
+    s+=tfCap('Si mover duele o es arriesgado: sobre la camilla');}
+  return '<div class="tr-fig"><svg viewBox="0 0 320 156" width="100%" role="img" aria-label="Esquema: '+k+'">'+s+'</svg></div>';
+}
+
 function sTrucos(p){
   var regs=['Todos'];TRUCOS.forEach(function(t){if(regs.indexOf(t[0])<0)regs.push(t[0])});
   if(regs.indexOf(trucoReg)<0)trucoReg='Todos';
@@ -3572,7 +3862,7 @@ function sTrucos(p){
    +'<div style="display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch">'
    +regs.map(function(r){var on=r===trucoReg;return '<button data-r="'+r+'" style="flex:0 0 auto;padding:6px 11px;border-radius:14px;border:1px solid '+(on?'var(--accent)':'var(--border)')+';background:'+(on?'var(--card-bg)':'transparent')+';color:'+(on?'var(--accent)':'var(--text-sec)')+';font-weight:'+(on?'700':'600')+';font:600 12px Barlow,Arial,sans-serif;white-space:nowrap">'+r+'</button>'}).join('')
    +'</div>'
-   +list.map(function(t){return '<div class="opt-card" style="margin-bottom:8px"><div style="padding:10px 14px"><div style="font:10px \'IBM Plex Mono\',monospace;letter-spacing:.08em;color:var(--accent);margin-bottom:4px;font-weight:600">'+t[0].toUpperCase()+'</div><div style="font-size:14px;line-height:1.5;color:var(--text-pri)">'+t[1]+'</div><div style="font-size:11px;color:var(--text-sec);margin-top:6px">Fuente: '+t[2]+'</div></div></div>'}).join('')
+   +list.map(function(t){return '<div class="opt-card tr-card"><div class="tr-reg">'+t[0].toUpperCase()+'</div><div class="tr-tit">'+t[1]+'</div><div class="tr-txt">'+t[2]+'</div>'+trFig(t[1])+'<div class="tr-src">Fuente: '+t[3]+'</div></div>'}).join('')
    +'<div class="ftr" style="color:var(--text-sec) !important">☢ RxRad v2 · TRUCOS · Orientativo; sigue el protocolo de tu centro</div>';
   p.querySelectorAll('button[data-r]').forEach(function(b){b.onclick=function(){trucoReg=b.getAttribute('data-r');render();}});
 }
